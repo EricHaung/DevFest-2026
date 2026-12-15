@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>08 Demystifying Encryption on Android｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html" aria-current="page"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>08 Demystifying Encryption on Android</h1><div class="tabs"><a href="08.html" aria-current="page">重點與借鏡</a><a href="08-transcript.html">逐字稿</a></div><dl class="head"><div><dt>講者</dt><dd>Vincent（Thoughtworks Lead Consultant、Android GDE）｜英文｜38:57</dd></div><div><dt>適合誰讀</dt><dd>client RD、資安。這場講的是資料存在 Android 裝置上要怎麼處理。結論和一般對資安的直覺相反，所以要連它的前提一起看。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></i>專業</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>中</span>結論和檢查的項目可以直接拿來用，不過只和 Android client 有關。</dd></div></dl><h2>講者講了什麼</h2>
+<p>Vincent 的主張是：最低支援版本（minSdk）設在 Android 10 的 app，不需要自己再加密存在裝置內部的資料，因為作業系統已經用 file-based encryption 加密過了。<strong>這個結論的前提是 minSdk 在 Android 10</strong>。還要支援更舊版本的 app，不能直接套用這個結論。</p>
+<p>他會談這個題目，是因為 Jetpack Security Crypto 這個 library，EncryptedSharedPreferences 就是它提供的。這個 library 已經停止維護（deprecated）。Vincent 說，它造成的兩種 crash，在他們 app 的 crash 排行裡大概排第一和第二。問題出在 Android Keystore 的 master key，app 開發者自己修不了。</p>
+<p>他認為有三件事比在裝置上加密更有用：</p>
+<ul>
+<li>敏感的資料不要存在裝置上，改放在後端。</li>
+<li>真的要存，就讓它很快過期，幾週到最多一個月。用 worker 定期清掉，例如每 24 小時清一次，使用者登出時也要清掉。</li>
+<li>做遠端清除（remote wipe）。裝置弄丟的時候，可以從遠端把 app 的資料清掉。</li>
+</ul>
+<p>有些情況真的需要加密，例如金融業有法規要求。這時候的做法是用 Tink，但不要接 master key，或者直接用 Java Security API。</p>
+<p>他示範的設定是：用 AES-256-GCM；每次加密都用 SecureRandom 產生一組 12-byte 的 IV，和加密後的內容存在一起；tag 用 128-bit；再用 AAD 把資料和使用者 ID 綁在一起。只有要拿加密後的內容當查詢的 key 時，才用 deterministic 加密，而且它的金鑰要和一般加密用的分開。</p>
+<p>他個人不建議做 root detection。整場的結論是：前端不能信任，和安全有關的功能要放在後端。這場只談存在裝置上的資料，沒有談 certificate pinning、APK 簽章、key rotation，也沒有談 iOS。</p>
+<p class="note">查證補充：講者引用的幾個版本事實和官方文件有出入。</p>
+<table class="rt">
+<thead>
+<tr>
+<th>講者的說法</th>
+<th>官方文件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="
+
+講者的說法">Jetpack Security Crypto 在 2023 年的 1.1.0-alpha06 之後沒再更新</td>
+<td data-label="官方文件">1.1.0-alpha07（2025-04-09）起把所有 API 標成 deprecated，之後出到 1.1.0 stable（2025-07-30）。建議改用平台 API 和直接用 Android Keystore（<a href="https://developer.android.com/jetpack/androidx/releases/security">release notes</a>）</td>
+</tr>
+<tr>
+<td data-label="
+
+講者的說法">Full-disk encryption 從 Android 4.0 開始</td>
+<td data-label="官方文件">從 Android 4.4 開始（<a href="https://source.android.com/docs/security/features/encryption/full-disk">AOSP</a>）</td>
+</tr>
+<tr>
+<td data-label="
+
+講者的說法">Android 10 起強制 file-based encryption</td>
+<td data-label="官方文件">對象是出廠就是 Android 10 以上的裝置，從舊版升級上來的不算在內（<a href="https://source.android.com/docs/security/features/encryption/file-based">AOSP</a>）</td>
+</tr>
+<tr>
+<td data-label="
+
+講者的說法">DataStore Tink 版本 1.3.2</td>
+<td data-label="官方文件">Google Maven 上的 stable 是 1.3.0（2026-10-21）（<a href="https://developer.android.com/jetpack/androidx/releases/datastore">release notes</a>）</td>
+</tr>
+<tr>
+<td data-label="
+
+講者的說法">Deterministic 用的是 GCM with SIV</td>
+<td data-label="官方文件">Tink 用的是 AES256_SIV（<a href="https://developers.google.com/tink/deterministic-aead">Tink 文件</a>）</td>
+</tr>
+<tr>
+<td data-label="
+
+講者的說法">Tink 文件建議不要用 Android Keystore</td>
+<td data-label="官方文件">找不到官方文件的原文，只找到維護者在 <a href="https://github.com/tink-crypto/tink-java/issues/23">issue</a> 裡說明 Keystore 的失敗情況</td>
+</tr>
+</tbody></table>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>可以先檢查三件事：</p>
+<ul>
+<li>Android 端有沒有用到 <code>androidx.security:security-crypto</code> 或 EncryptedSharedPreferences，第三方 SDK 和原生 plugin 也要看。有的話到 crash 報表找 MasterKey、Keystore 相關的 stack trace。</li>
+<li>專案的 minSdk 設多少。Unity 專案看 Player Settings 的 Minimum API Level，低於 API 29 的話，就不能直接套用這場的結論。</li>
+<li>裝置上存了哪些資料。登入 token、玩家設定、快取，一項一項列出來，分成「一定要放在裝置上」和「可以放在 server」兩類。Unity 的 PlayerPrefs 在 Android 上就是存成 SharedPreferences，要一起檢查。</li>
+</ul>
+<p>Token 多久過期，比有沒有加密重要。很久才過期的憑證，先看能不能縮短期限、能不能從 server 端讓它失效，使用者登出時也要清掉。在 client 加密，擋不住已經拿到裝置的人。做得到的是少放一點、早一點清掉、可以從遠端作廢。</p>
+<p>「前端不能信任」對遊戲來說不是新觀念，重要的判定本來就要放在 server。這場補充的是資料儲存這一塊。</p>
+<p>這場的結論，要連前提和例外一起看。牽涉到金流、個資，或者合作方有要求的資料，還是得加密。</p>
+<p>照官方文件的寫法，Android 10 的規定只管出廠就是 Android 10 以上的裝置。所以 minSdk 設成 29，涵蓋到的裝置不一定全部都有 file-based encryption。既有的加密要不要拿掉，需要資安人員評估實際會遇到哪些風險以後再決定。</p>
+</section><div class="pager"><a href="07.html">← 07 Agent 指揮中心</a><a class="next" href="09.html">09 CodeMender →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>05 What's new in AI Audio｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html" aria-current="page"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>05 What's new in AI Audio</h1><div class="tabs"><a href="05.html" aria-current="page">重點與借鏡</a><a href="05-transcript.html">逐字稿</a></div><dl class="head"><div><dt>講者</dt><dd>Thor Schaeff（Google DeepMind）｜英文｜43:09</dd></div><div><dt>適合誰讀</dt><dd>音訊、企劃、client RD。整場以現場示範為主，可以當成一份清單，看 Gemini 的音訊模型現在做得到哪些事。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b></b><b></b></i>入門</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>中</span>每一項功能都有現場示範，但沒有講價格、反應速度和授權。</dd></div></dl><h2>講者講了什麼</h2>
+<p>Thor 依序示範了六種跟聲音有關的能力，大部分是現場操作。</p>
+<table class="rt">
+<thead>
+<tr>
+<th>功能</th>
+<th>能做什麼</th>
+<th>現場狀況與限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="
+
+功能">Gemini Live Translate</td>
+<td data-label="能做什麼">聽到語音，馬上用另一種語言的語音講出來</td>
+<td data-label="現場狀況與限制">講者用它做了這場活動的翻譯 app，聽眾掃 QR code 就能用耳機聽。模型會講一點台語，但官方並沒有支援台語</td>
+</tr>
+<tr>
+<td data-label="
+
+功能">Gemini Transcribe 1</td>
+<td data-label="能做什麼">把語音轉成文字，還能分辨是誰在講話</td>
+<td data-label="現場狀況與限制">現場放的是同事用 AI Studio 做的示範：說錯又改口的部分會自動刪掉，也可以用講的下指令修改文字。講者沒有明說這個示範用的是這個模型</td>
+</tr>
+<tr>
+<td data-label="
+
+功能">Gemini Decisions API</td>
+<td data-label="能做什麼">針對文字、圖片、聲音、影片問是非題、選擇題、評分題</td>
+<td data-label="現場狀況與限制">示範時每次送 3 秒的聲音，同時問 7 個問題，分得出笑聲、咳嗽、情緒、語言。輸出的 token 不收費</td>
+</tr>
+<tr>
+<td data-label="
+
+功能">Gemini 3.8 Flash TTS</td>
+<td data-label="能做什麼">用文字描述想要的聲音，做出一個可以重複使用的聲音（voice ID）</td>
+<td data-label="現場狀況與限制">講者試做了三個版本的「台北阿姨」，其中一個版本他自己也聽不太懂</td>
+</tr>
+<tr>
+<td data-label="
+
+功能">Gemini 4 Live 加背景推理模型</td>
+<td data-label="能做什麼">語音 agent 先馬上回話，比較複雜的工作交給背景的文字模型去想</td>
+<td data-label="現場狀況與限制">音訊模型自己想得越多，回話就越慢，兩者只能擇一</td>
+</tr>
+<tr>
+<td data-label="
+
+功能">Lyria 3.5</td>
+<td data-label="能做什麼">生成一首完整長度的音樂</td>
+<td data-label="現場狀況與限制">生成要等比較久。API 有版權過濾，指定知名歌手的風格就可能被擋下來</td>
+</tr>
+</tbody></table>
+<p>講者沒有談價格（Decisions API 除外），也沒有談商用授權。複製別人聲音會牽涉到的權益同樣沒有談，只有宣傳影片提到，要複製自己的聲音，得先通過口頭的身分驗證。</p>
+<p class="note">查證補充：表中的產品名稱都查得到官方資料，Decisions API 的 output token 官方定價也是 0（<a href="https://blog.google/innovation-and-ai/technology/developers-tools/gemini-decisions-api/">Google blog</a>）。有一處要留意：自動刪改口、語音編輯這兩個功能，官方寫在前一代模型和 Gemini app，<a href="https://deepmind.google/models/model-cards/gemini-transcribe-1">Transcribe 1 的 model card</a> 沒有提。活動翻譯 app 的原始碼在 <a href="https://github.com/google-gemini/gemini-live-translate-livekit">GitHub</a>。</p>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>最容易試的用途是做配音的草稿。企劃階段先用 TTS 把台詞唸出來，聽聽看長度、語氣、節奏對不對，確定了再進錄音室。這樣做是為了少重錄幾次，不是要取代聲優。</p>
+<p>在地化也可以先聽過再定稿。把各種語言的文案做成試聽版，檢查長度和斷句。</p>
+<p>各語言的品質，講者只有口頭說日文很好、TTS 支援一百多種語言，沒有拿各語言來比較。像台語這種官方沒有支援的語言，不能指望它。</p>
+<p>Decisions API 可以想成聲音版的自動檢查，例如問它「這一段有沒有人聲」「有沒有破音」。講者示範用的都是現場麥克風收到的聲音，包括說話、笑聲、咳嗽和模仿動物叫。用在遊戲音效上準不準，要拿自己的素材來測。</p>
+<p>Live API 要面對的選擇，正是語音 NPC 會碰到的問題：要馬上回話，還是想清楚了再回。延遲多久、成本多少，講者都沒有給數字。</p>
+<p>生成的音樂和複製的聲音，在用到正式產品以前，有三件事要先弄清楚：能不能商用、訓練資料是哪裡來的、聲優的合約怎麼寫。這三件事講者都沒有談。</p>
+<p>講者舉的版權過濾例子是，在 prompt 裡指定知名歌手，就可能出現錯誤訊息。至於生成出來的結果有沒有再檢查一次，他沒有說。有過濾<strong>不代表輸出可以商用</strong>。在弄清楚以前，先只用在內部的原型和概念驗證。</p>
+</section><div class="pager"><a href="04.html">← 04 論壇</a><a class="next" href="06.html">06 可驗證的 AI 工作流 →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

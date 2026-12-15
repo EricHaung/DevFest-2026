@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>01 Harry Lin：Google 的全堆疊與 Agent Platform｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html" aria-current="page"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>01 Harry Lin：Google 的全堆疊與 Agent Platform</h1><div class="tabs"><a href="01.html" aria-current="page">重點與借鏡</a><a href="01-transcript.html">逐字稿</a></div><dl class="head"><div><dt>講者</dt><dd>林書平 Harry Lin（Google Cloud 臺灣技術總經理）｜24:05</dd></div><div><dt>適合誰讀</dt><dd>主管、infra、資安。這場大半在介紹產品，值得記下來的是兩個觀念和一個案例。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>進階</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>中</span>兩個觀念都只講到方向，不過「怎麼選模型」和「告警先過濾」都可以直接拿來對照現在的做法。</dd></div></dl><h2>講者講了什麼</h2>
+<p>大家關心的問題變了。以前問的是「LLM 能不能回答問題」，現在問的是「agent 能不能在正式環境（production）穩定地運作」。Harry 引用的數字是：57% 的台灣企業已經把第一個 agent 放到 production。</p>
+<p class="note">查證補充：57% 出自 Google Cloud 委託 IDC 的調查，原文寫的是「已部署 AI 代理」，沒有 production 字樣，也沒給樣本數（<a href="https://blog.google/intl/zh-tw/products/cloud/google-cloud-day-taipei/">Google 台灣部落格</a>）。</p>
+<p>除了產品介紹，有兩個觀念值得記下來。</p>
+<p>第一個觀念：不要每件事都交給最強的模型。需要規劃的工作用強的模型，照著計畫執行的工作用便宜的模型就夠。Harry 把這件事叫 token economics，下一場的 Mani 提到同一件事時，用的詞是 model routing。</p>
+<p>第二個觀念：做 agent 平台，除了把 agent 做出來（Build），還有三件事要顧，分別是 Scale、Govern、Optimize。Govern 講的是 agent 能做什麼，要看是哪個使用者在用它，權限跟著那個人走。Optimize 講的是上線以後要持續收集 prompt、回應和 log，拿來改進。</p>
+<p>案例是 Foxconn 的資安 agent。資安告警進來以後，先由一個負責分類的 agent 過濾，人只需要看剩下的。投影片上的數字是：每天 3.8 億次攻擊，80% 的高風險警報由 AI 自動處理，分析時間從幾小時降到幾分鐘。</p>
+<p>攻擊次數 Harry 口頭說的是 2.8 億，逐字稿的校註以投影片為準。這些都是講者自己說的數字，查不到公開的案例文章。</p>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>「不同工作用不同模型」可以直接對照現在使用 AI 工具的方式。搜尋、列清單、跑指令看結果，這些用便宜的模型就夠。Review 和架構上的判斷才用強的模型。重點是先分清楚手上的工作屬於哪一類，不是全部都換成便宜的。</p>
+<p>「先過濾再給人看」也可以用在 CI：log 和告警先整理、分類，人只看需要判斷的部分。Foxconn 的數字不能直接套到自己身上。要評估這件事值不值得做，得先量自己現在的狀況，例如每週有多少告警、其中多少是誤報。</p>
+<p>Optimize 提醒了一件容易忘記的事。AI review 提的意見，哪些被採納、哪些被忽略，要有留紀錄，之後才有依據去調整規則。</p>
+</section><div class="pager"><a href="00.html">← 00 開場與致詞</a><a class="next" href="02.html">02 Mani →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

@@ -1,0 +1,1 @@
+{"name":"devfest-2026-report","private":true,"type":"module","scripts":{"build":"node build.js"},"devDependencies":{"marked":"^18.4.2"}}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>09 用 AI 速度打敗 AI 攻擊：CodeMender｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html" aria-current="page"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>09 用 AI 速度打敗 AI 攻擊：CodeMender</h1><dl class="head"><div><dt>講者</dt><dd>Edward Chuang（Google Cloud Developer Relations Engineer）｜38:50</dd></div><div><dt>適合誰讀</dt><dd>infra、資安、server RD。這個產品短期內用不到，值得看的是它怎麼確認漏洞是真的、怎麼確認修好了。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>進階</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></i>高</span>確認漏洞和確認修補的流程、費用怎麼算，都講得很具體。只是工具本身短期內用不到。</dd></div></dl><h2>講者講了什麼</h2>
+<p>攻擊的一方開始用 LLM 以後，入侵測試的成本降到只剩下 token 的費用。以前要靠人一個一個手動嘗試。現在可以讓很多個 LLM 同時進行，失敗了就自己修改再試，不用人在旁邊顧。漏洞從公開到被人利用的時間也變短了。修補來不及的那段空檔，就是會被攻擊的時間。</p>
+<p>防守這一邊的問題是，要處理的清單太長。Vibe coding 讓 code 產出得更快。傳統的靜態掃描工具（SAST）掃出來的結果多到沒有人處理，而且它只說哪裡有漏洞，不說要怎麼修。</p>
+<p>CodeMender 是 Google 的資安 agent，做三件事：</p>
+<ul>
+<li>Find（找）：讀懂程式的邏輯來找漏洞。有些問題語法上沒有錯，要好幾個狀態同時發生才會出現，它也抓得到。Edward 在回溯測試裡舉的例子是：簽章帶空值進來，結果直接驗證通過。</li>
+<li>Verify（確認）：在隔離的環境（sandbox）裡寫一段攻擊程式（PoC），實際攻擊一次。攻擊成功，才算確認是真的漏洞，目的是減少誤報。Sandbox 裡該切斷的連線要切斷，例如連到外部網路的連線。</li>
+<li>Fix（修）：產生修補的程式（patch）。修完以後要通過兩項檢查：原本的 unit test 要通過，拿原來那段 PoC 再攻擊一次也要攻擊不進去。兩項都成立才算修好。Edward 的說法是，不能手術成功、病人死亡。</li>
+</ul>
+<p>最後還是要由人來 review 這份 patch。Edward 說 patch 有可能把原本的功能改壞，這就是人一定要參與的原因。</p>
+<p>使用的方式有三種：</p>
+<ul>
+<li>把現有的整個 repo 掃一遍。</li>
+<li>在 CI 裡用 diff mode，只看這次 PR 改了什麼。前提是先把整個 repo 掃過一次。</li>
+<li>當成 coding agent 的 plugin，code 一寫完馬上掃。</li>
+</ul>
+<p>已經有 coding agent 了，為什麼還要另一個 agent 來掃？Edward 給了兩個理由。第一，免得自己看不出自己的盲點。第二，一般 LLM 的安全防護，可能會把「幫我找漏洞」這種請求當成攻擊，然後拒絕。</p>
+<p>它和 SAST 是互相搭配，不是誰取代誰。SAST 很快，而且買的是一年的授權，掃一次和掃一萬次是一樣的錢。像金鑰外洩這類檢查，交給 SAST 就好。</p>
+<p>CodeMender 花的是 token。repo 越大、程式越複雜，費用就越高，掃幾次就是幾倍的錢。Edward 明白說，不建議 24 小時對整個 repo 一直掃，建議先挑價值高、風險高的目標來試。</p>
+<p>他也解釋了 CI 裡的資安檢查為什麼常常被關掉：掃太久，把 pipeline 塞住；只給警告，不告訴人怎麼修；原本就有的舊問題只能一直設成忽略。Diff mode 要解決的就是這三點。</p>
+<p>這場的內容有三個限制：</p>
+<ul>
+<li>CodeMender 目前是 Public Preview，要申請才能用。Edward 預估一月正式推出（GA），在這之前已經延期過兩次。</li>
+<li>軟體供應鏈安全和執行期的防護，Edward 明白說不在這場的範圍裡。標題的「守護 CI/CD」，指的是在 CI 裡掃 code，不是保護 CI/CD 本身。</li>
+<li>評測是他自己做的 CVE 回溯測試：把 repo 退回到漏洞修補之前的 commit，看工具找不找得到那個漏洞。這場沒有講整體找到的比例。</li>
+</ul>
+<p class="note">查證補充：</p>
+<ul>
+<li>官方文件寫的是 Public Preview、只開放給部分客戶、要找業務申請，沒有寫 GA 日期（<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/codemender">文件</a>）。</li>
+<li>CI 整合文件只有 GitHub Actions、Cloud Build、git pre-commit hook 的步驟，沒有 GitLab。文件另外提醒不要用會在 job 之間重複使用的 self-hosted runner（<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/integrate-with-cicd">CI 文件</a>）。</li>
+<li>同一份 CI 文件寫，檢查預設在出現 CRITICAL 或 HIGH 的漏洞時失敗。掃描分 Quick、Deep、Diff 三種模式（<a href="https://docs.cloud.google.com/gemini-enterprise-agent-platform/agents/codemender/find-modes">模式說明</a>）。</li>
+<li>講者說不保留資料。文件寫的是原始碼不拿去訓練，session 資料最多保留 7 天。</li>
+<li>講者提到的評測網站 CodeMender Watch 查不到公開網址。</li>
+</ul>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>這個產品不一定馬上用得上。CodeMender 的官方 CI 文件沒有 GitLab，還提醒不要用會重複使用的 self-hosted runner，再加上它還在 Preview。現在可以先參考的是它的設計。</p>
+<p>Find、Verify、Fix 這三步，和 AI code review 的「找問題」（finder）、「確認問題」（verifier）是同一種架構，差別在確認得多徹底。Verifier 如果只是讀 code 來判斷問題成不成立，就沒有實際攻擊一次來得可靠。Review 可以照風險分級：一般的問題讀 code 判斷就好，資安類或高風險的問題，要求附上重現的步驟或測試。</p>
+<p>「修好以後要通過兩項檢查」可以直接用在修 bug。動手修之前，先準備一個能重現問題、目前會失敗的測試。修完以後，這個測試要通過，原本的測試也要通過。AI 做的修正特別需要這一步，因為它很容易只把表面的症狀蓋掉。</p>
+<p>只看這次改動的檢查，對應的是 MR pipeline。可以確認一下，AI review 固定會檢查的項目裡有沒有資安類的，例如把參數直接接進指令字串。Edward 舉的 PR 例子就是這一種。CI 的設定檔和 build script 也是 code，一樣要檢查。</p>
+<p>掃 secret 這件事，留給照固定規則檢查的工具。這類檢查的規則很明確，要快，而且每次都要跑。用 LLM 來做又貴又不穩定，Edward 自己也是這樣分配的。</p>
+<p>用來確認漏洞的環境要隔離。Edward 強調 verify 要在 sandbox 裡進行，而且要切斷連到外部網路的連線，不然 PoC 可能會打到自己公司內部的正式環境。</p>
+<p>只要是讓 agent 執行攻擊或破壞動作的環境，都適用同一個原則：切斷對外的網路、不放金鑰、用完就丟掉。官方文件對 self-hosted runner 的提醒也是同一個道理。重複使用的 runner，會把上一個 job 的東西留給下一個 job。</p>
+<p>他的評測方法也可以拿來用。要評估資安工具或 AI review，可以拿自己過去修過的問題來當考題：把程式退回到修補之前的 commit，看工具找不找得到。Edward 另外提醒，太有名的漏洞範例，模型在訓練時都讀過，拿來測會不準。</p>
+<p>同樣的架構也可以反過來用：自己做一套系統，專門攻擊自家的軟體（紅隊）。Q&amp;A 時有聽眾問，如果用架在自己機器上、沒有安全審查的模型來做紅隊，會不會更有效。Edward 的回答有三點：</p>
+<ul>
+<li>技術上有可能。</li>
+<li>沒有審查的模型，可能比較不會一看到某些關鍵字就拒絕。</li>
+<li>CodeMender 不是只有模型，還有一整套讓模型能做事的外圍程式（harness）。這類模型配上 harness 能不能發揮，要測了才知道。他的比喻是，馬要好騎，馬鞍也要適合。</li>
+</ul>
+<p>CodeMender 本身還要再等幾個版本，才會支援使用者自己架的模型，逐字稿聽起來是兩個版本。</p>
+<p>如果要自己做，有幾件事要先想清楚：</p>
+<ul>
+<li>模型：雲端的模型可能會拒絕產生攻擊程式，所以可能要在自己的機器上架沒有審查限制的模型。代價是它的能力通常比最新的模型弱，硬體和維護也要自己負擔。</li>
+<li>Harness：找目標、寫 PoC、執行、判斷有沒有成功、留下可以重現的結果。這一整圈才是主要的工作量。</li>
+<li>範圍：<strong>只打自己的程式和自己架的測試環境</strong>，不碰第三方的服務和正式環境。</li>
+<li>環境：用不連網的 sandbox，不放真的金鑰和玩家資料，每次都重新建立。</li>
+<li>產出：每一個找到的問題，都要有可以重現的 PoC，而且要有人 review。不然只是多了一份沒有人看的清單。</li>
+<li>順序：先找一個風險高的小範圍來試，確定真的抓得到東西再擴大。Edward 對 CodeMender 的建議也是這樣。</li>
+</ul>
+<p>這是延伸出來的想法，成本和可行性都還沒有評估過。</p>
+</section><div class="pager"><a href="08.html">← 08 Android 加密</a><a class="next" href="10.html">10 AI coding 與組織改造 →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

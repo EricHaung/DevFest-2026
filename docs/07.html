@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>07 以 Antigravity SDK 實現跨系統 AI Agent 的可視化指揮中心｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html" aria-current="page"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>07 以 Antigravity SDK 實現跨系統 AI Agent 的可視化指揮中心</h1><dl class="head"><div><dt>講者</dt><dd>DaisyLin 林育岑（軟體業 PM、GDG Taichung Organizer）｜45:00</dd></div><div><dt>適合誰讀</dt><dd>PM、企劃、主管。標題寫的是 Antigravity SDK，實際內容是從 PM 的角度談流程怎麼設計。SDK 的細節幾乎沒有講，想知道 SDK 怎麼用的人可以跳過這場。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b></b><b></b></i>入門</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>中</span>流程怎麼拆、哪些地方要留給人，講得很具體。成效則只有講者自己的說法。</dd></div></dl><h2>講者講了什麼</h2>
+<p>DaisyLin 把處理 Jira 單的流程拆給 8 個 Bot，每個 Bot 只做一件事，全部放在同一個畫面上。人只在兩種時候出手：單子卡住了，或者有東西要對外送出。她想解決的問題是，PM 整天在 Jira、訊息、Confluence 之間切來切去，變成只是在工具之間傳話的人。</p>
+<p>8 個 Bot 依序負責收單、把單子分類、排查問題、規劃需求、審核、追蹤、寫說明文件、通知客服。其中審核那一關是她自己來，沒有用 AI。</p>
+<p>規則固定的步驟，她直接寫程式，例如收單就是每 60 秒去抓一次。需要讀內容才能判斷的步驟才用 AI。她的說法是，選對工具反而更穩定，也更省錢。</p>
+<p>為什麼要拆得這麼細？因為每一步的準確度是相乘的。假設每一步有 99% 的機會做對，8 步連起來大約是 92%。如果每一步是 95%，連起來就只剩大約 66%。</p>
+<p>她提了四個設計原則：</p>
+<ul>
+<li>用紅、黃、綠三種顏色排先後。紅色是單子卡住、Bot 沒辦法判斷的，要最先處理。其次是草稿已經擬好、等人審核的。Bot 已經自己做完的不用管。</li>
+<li>目前對外送出的東西，一律要先經過人。內部的訊息可以讓 Bot 直接送。</li>
+<li>現在要人審核，不代表以後永遠要。信任累積了，再一步一步放手。</li>
+<li>人每次修改 Bot 的產出都記下來，整理成一條建議的 Skill，等人確認以後才正式加進去。</li>
+</ul>
+<p>成效只有一項有數字：寫一份過版說明文件，原本至少要 10 到 20 分鐘，現在大概兩三分鐘。這是講者自己的說法，她沒有講是怎麼量出來的。其他項目，她說還需要時間累積。</p>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>同時開很多個 agent session 的人，最用得上「集中在一個地方批准」這個做法。因為問題是一樣的：不知道現在哪一個在等人回應。</p>
+<p>紅黃綠的分法可以直接拿來用：卡住的先看，等批准的第二，做完的不用看。DaisyLin 沒有講這個是怎麼做出來的，這部分要自己設計。</p>
+<p>會發到外面的動作，留一道人工批准。在 MR 或 issue 留言、發訊息到頻道、上傳打包好的檔案、發公告，這些一發出去就收不回來。內部的草稿和分析可以自動進行，但要發出去之前先停一下。</p>
+<p>規則固定的步驟不必用 AI。Issue 屬於哪一類，如果看 label 和範本的欄位就判斷得出來，寫程式處理就好。AI 留給需要讀內容的步驟。</p>
+<p>把修改的紀錄累積成 skill，和 06 場「糾正過的事寫成 Rules」是同一件事。人改了 agent 的產出，就把原因記下來，定期整理成規則。</p>
+<p>過版說明文件很適合當第一個嘗試的對象。這類工作的步驟固定，而且是一個人從頭做到尾：查單子、寫說明、截圖、翻譯、排版、發通知、回填狀態。</p>
+<p>同一類的工作還有 release note、維護公告、驗收單回填。先量一下現在要花多久，再決定值不值得做。</p>
+<p>「準確度相乘」這個算法要小心解讀。它假設某一步出錯以後，後面完全不會有人發現。只要中間有人批准，或者有自動檢查，錯誤就會被攔下來。</p>
+<p>所以結論不是步驟越少越好，而是每一段之間要有檢查。要決定哪一段可以完全不用人看，得先量那一段實際有多準。</p>
+<p>這套做法目前只有一位 PM 自己在用，成效也只有一項有數字。很多人一起用的時候，權限怎麼分、操作怎麼留紀錄，這場沒有談。</p>
+</section><div class="pager"><a href="06.html">← 06 可驗證的 AI 工作流</a><a class="next" href="08.html">08 Android 加密 →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

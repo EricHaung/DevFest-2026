@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>06 裝了工具不等於自動化：可驗證的 AI 開發工作流｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html" aria-current="page"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>06 裝了工具不等於自動化：可驗證的 AI 開發工作流</h1><dl class="head"><div><dt>講者</dt><dd>ATai（奧斯數位技術總監、微軟 MVP）｜52:44</dd></div><div><dt>適合誰讀</dt><dd>RD、QA、infra。這場的做法講得最具體，適合拿來一項一項對照自己的流程。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>進階</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></i>高</span>每一道檢查怎麼設、負責 review 的 AI 要符合哪些條件，都講到可以照著做的程度。</dd></div></dl><h2>講者講了什麼</h2>
+<p>現在卡住的地方已經不是「寫」，而是「確認寫得對不對」。ATai 自己在兩週內用 AI 產出了四到五萬行 code，根本沒辦法一行一行 review。</p>
+<p>沒辦法確認對不對，就不敢放手讓 AI 做。所以順序是先把檢查機制建好，再讓 AI 自己做更多事。他的總結是「量產是信任的結果，那信任靠驗證的建立」。</p>
+<p>他先把幾樣工具各自負責什麼講清楚：</p>
+<ul>
+<li>Rules 寫的是專案的限制，不管做什麼工作都不能違反。他建議每一條都編號，這樣 review 回報問題時，才說得出違反的是哪一條。</li>
+<li>Skill 寫的是某一類工作要怎麼做。</li>
+<li>Spec 寫的是這一次的工作要做什麼。</li>
+<li>Hook 是在工具執行之前或之後，自動插進去的檢查。ATai 的說法是，寫給 AI 的指示它都只是參考，一定要它遵守的事，就得用 Hook 擋下來。</li>
+</ul>
+<p>整個流程是一道接一道的檢查關卡。ATai 說有六道，但逐字稿裡沒有一道一道列出來，下表是照他口頭講的順序整理的。</p>
+<table class="rt">
+<thead>
+<tr>
+<th>關卡</th>
+<th>做什麼</th>
+<th>重點</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="
+
+關卡">釐清需求</td>
+<td data-label="做什麼">用 grill-me 這類 skill，讓 AI 一次只問一個問題</td>
+<td data-label="重點">回答問題的要是人。不要打開 Always Allow（自動同意），不然 AI 會全部用預設值帶過</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">寫規格</td>
+<td data-label="做什麼">寫清楚範圍、什麼情況算完成、哪些不做，並且先做出 Prototype 來確認</td>
+<td data-label="重點">規格確認了才開始實作</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">拆任務</td>
+<td data-label="做什麼">照使用者用得到的功能來切，每一塊都包含從畫面到資料的完整一段，可以單獨檢查</td>
+<td data-label="重點">有先後關係的，在規劃時就排好順序。前後端分開做的話，先講定 API 的格式</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">實作</td>
+<td data-label="做什麼">用 TDD：先寫一個目前會失敗的測試，再寫 code 讓它通過</td>
+<td data-label="重點">要測哪些情況，在規格確定的時候就一起列出來</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">品質關卡</td>
+<td data-label="做什麼">用 Hook 自動跑 build、test、lint</td>
+<td data-label="重點">沒通過就退回去重做，不會進到 review</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">獨立審查</td>
+<td data-label="做什麼">另外開一個 subagent 來當 Reviewer</td>
+<td data-label="重點">從全新的對話開始，只能讀、不能改，只能執行指定的 git 指令，用的模型也和實作的不同</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">附證據</td>
+<td data-label="做什麼">附上截圖、錄影、影響到哪些地方、出問題要怎麼退回</td>
+<td data-label="重點">符合完成條件才算做完</td>
+</tr>
+<tr>
+<td data-label="
+
+關卡">E2E 與人工驗收</td>
+<td data-label="做什麼">用一般的文字描述測試的情境，照 checklist 一項一項打勾並附截圖</td>
+<td data-label="重點">人看證據來決定收不收</td>
+</tr>
+</tbody></table>
+<p>Reviewer 的設計是這場講得最細的部分。它不相信其他 agent 交給它的檔案清單，會自己用 git 指令去看這次到底改了什麼。它只有讀取的權限，所以看完以後不會順手去改 code。</p>
+<p>它用的模型也和負責實作的不同，免得自己審自己。ATai 說有了這些關卡以後，他已經不靠人來做 code review。人負責的是做決定、確認需求、批准例外，還有看證據驗收。</p>
+<p>另外有四個做法可以單獨拿來用：</p>
+<ul>
+<li>驗證報告的結果分成 Pass、Fail、Blocking 三種。Blocking 照講者的原話是「它有辦法執行下去，但它缺少了關鍵的資訊」，要等人補上。他同時又說 Blocking 是鎖住的意思，逐字稿的這一句可能辨識有誤。</li>
+<li>機器就能判斷對錯的事，例如格式、命名、不准用的 API、不准碰的目錄，寫成 Lint 或 Hook，沒通過就擋下來。需要想過才能判斷的事，例如架構怎麼選、責任歸誰、例外怎麼處理，寫進 Rules 或 Knowledge，讓 Reviewer 對照著看。</li>
+<li>用指令就做得到的事，不要用 MCP，例如 GitHub 的 gh。指令每次執行的結果比較固定。</li>
+<li>糾正過 AI 的事，不要對話一結束就忘了，要寫成 Rules 或 Skill。</li>
+</ul>
+<p>讓 AI 自己做主的範圍要一步一步放寬。ATai 把它分成四個階段，這場只講到第二個階段，也就是 AI 自己檢查、人看證據。他給新手的建議裡有一條：讓 AI 過夜跑的工作，要在合併之前停下來，隔天看完證據再決定要不要合併。</p>
+<p>他也提醒，不要把別人的整套流程原封不動搬過來用。他舉的例子是 pstack：流程不一定適合自己，而且很耗 token。他建議先把自己的流程畫出來，從最花時間、最容易出錯的那一步開始改。</p>
+<p class="note">查證補充：grill-me 不是 Antigravity 內建的功能，是社群 skill，出自 <a href="https://github.com/mattpocock/skills">mattpocock/skills</a>。pstack 最可能是指 Cursor 工程師放在 <a href="https://github.com/cursor/plugins/tree/main/pstack">cursor/plugins</a> 的那一套 skills，這是照名稱和描述推定的。講者提到的規格工具有 <a href="https://github.com/Fission-AI/OpenSpec">OpenSpec</a>、<a href="https://github.com/github/spec-kit">Spec Kit</a>、<a href="https://github.com/obra/superpowers">Superpowers</a>。</p>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>最直接可以對照的是 AI code review。如果 review 分成「找問題」（finder）和「確認問題」（verifier）兩個階段，可以照 ATai 對 Reviewer 的要求，檢查三件事：</p>
+<ul>
+<li>verifier 是自己重新看一次改動的內容（diff），還是只看 finder 交給它的清單。</li>
+<li>verifier 有沒有修改檔案的權限。</li>
+<li>兩個階段用的是不是同一個模型。</li>
+</ul>
+<p>幫 Rules 編號是很省力的改動。規範如果是一段一段的文字，review 只能回報「不符合規範」。編號以後，才說得出違反的是哪一條，也才統計得出哪一條最常被違反。</p>
+<p>機器就能判斷對錯的檢查，可以繼續搬到 lint 和 hook 去，commit 前的 hook 就適合做這件事。可以回頭看看最近 review 一再出現的意見，有哪些其實可以寫成規則來自動檢查，例如命名、不准用的 API、不該碰的目錄。搬過去以後，就不必每次靠 AI 或人來提醒。</p>
+<p>Blocking 這種結果值得對照。Verifier 的判定和 CI 失敗的分類，都可以問同一個問題：除了「問題成立」和「問題不成立」，有沒有第三類是「資訊不夠，要等人補」？這一類如果被硬塞進另外兩類，結果不是誤報，就是漏掉。</p>
+<p>「有證據才算完成」可以用在 MR。AI 做的改動，要在 MR 描述裡寫清楚：跑過哪些檢查、結果如何、影響到哪些地方、出問題要怎麼退回。沒有實際跑過的檢查，不要寫成已通過。</p>
+<p>ATai 舉的 E2E 例子是網頁，用瀏覽器自動操作。遊戲 client 這邊對應的，是看著畫面操作的自動化工具，留截圖當證據本來就不費事。不一樣的地方是，遊戲畫面比網頁難寫成 checklist。可以從固定的流程開始，例如登入、進主畫面、進關卡。</p>
+<p>有幾個地方如果照搬會出問題。</p>
+<p>ATai 說他已經不靠人來做 code review。這有兩個前提：檢查關卡夠完整，而且他的例子是可以用瀏覽器自動檢查的 web 專案。遊戲 client 有很多表現沒辦法自動檢查，例如手感、效能、不同裝置上的差異。比較穩當的做法是，先弄清楚自動檢查涵蓋得到哪些範圍，再決定哪一類 MR 可以少看一點。</p>
+<p>照功能把工作切成完整的一塊一塊，在遊戲專案不一定做得到。很多功能要等美術資源、等企劃的數值，或者要 client 和 server 同步，沒辦法一塊從頭做到尾。先講定格式、兩邊同時進行的做法比較通用。</p>
+<p>每多一道 AI 檢查，就多花一份 token。哪幾道用便宜的模型、甚至寫程式就夠，要在設計流程的時候一起想。07 場也有同樣的建議。</p>
+<p>這套流程把很多工作交給 PM：規格、Prototype、測試的情境、E2E 的情境。ATai 在台上也說 PM 的工作量變得很大。開始採用以前，要先講好這些東西由誰負責產出。</p>
+</section><div class="pager"><a href="05.html">← 05 AI Audio</a><a class="next" href="07.html">07 Agent 指揮中心 →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

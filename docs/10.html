@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>10 說好的 AI coding，怎麼變組織改造？｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html" aria-current="page"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>10 說好的 AI coding，怎麼變組織改造？</h1><div class="tabs"><a href="10.html" aria-current="page">重點與借鏡</a><a href="10-transcript.html">逐字稿</a></div><dl class="head"><div><dt>講者</dt><dd>湯姆羊（國泰產險資訊部中台開發科，管理者視角）、熊庭緯（國泰產險資訊部 AI 技術小組，開發者視角）｜44:15</dd></div><div><dt>適合誰讀</dt><dd>主管、PM、RD。這場是已經在用 AI 的企業，自己出來講實際卡在哪裡。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b></b><b></b></i>入門</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b class="on"></b></i>高</span>卡在哪裡、怎麼處理，都講得很具體。講的是組織層面的經驗，沒有工具的細節。</dd></div></dl><h2>講者講了什麼</h2>
+<p>兩位講者想回答一個問題：開始用 AI 以後，變快的是每個人手上的工作，還是公司的產品交付？他們的答案是，個人的工作有變快，產品交付沒有。</p>
+<p>開場用了兩個數字：完成的開發任務數量增加大約 26%，客服人員每小時解決的案件數增加大約 14%。湯姆羊說，這是請 AI 統計近兩年公開的資料得到的，沒有說出處。</p>
+<p class="note">查證補充：兩個數字各自對得上一份研究。26% 出自 <a href="https://papers.ssrn.com/abstract=4945566">Cui 等人的三個 GitHub Copilot 實驗</a>，14% 出自 <a href="https://www.nber.org/papers/w31161">Brynjolfsson 等人的 NBER 工作論文</a>，正式期刊版是 15%。</p>
+<p>這兩個數字都是在單一情境下得到的結果。不能把它們解讀成「個人快 26%、企業快 14%」這種通用的結論。</p>
+<p>湯姆羊從管理者的角度，談了幾個卡住的地方：</p>
+<ul>
+<li>規格要寫到多細。以前規格可能只寫六成，熟悉系統的工程師會自己把剩下的補起來。AI 沒有那些經驗，就會一直回頭問。</li>
+<li>規格和現有的 code 對不起來的時候，AI 沒辦法判斷哪一邊才是對的。</li>
+<li>寫程式變快以後，後面的檢查、測試、批准就塞住了。後面的人力和工具都沒有增加，所以專案的總時間沒有變。</li>
+<li>如果做得快，換來的只是更多的工作，團隊就很難有動力主動改善。</li>
+<li>AI 做錯了要算誰的，沒有人決定。</li>
+</ul>
+<p>他的第一個主張：省下來的時間，先拿去還債，不要拿來塞更多工作。除了技術債，還有知識債。知識債指的是當初為什麼這樣設計、業務上的規則是什麼，這些事通常只有資深的同事知道。他用保費試算來舉例。同一套計算的邏輯散落在很多地方，這是技術債。某一張保單為什麼要套用特殊的費率，只有幾個人清楚，這是知識債。</p>
+<p>第二個主張：衡量成效的方式要換。如果只問寫得多快、處理了幾張單，大家就會想辦法把單子的數量衝高。</p>
+<p>湯姆羊想看的是：從需求到上線花多久、中間等了多久、來回修改幾次、bug 有沒有變少。他說這是他自己當管理者會看的指標，沒有說公司已經這樣做。</p>
+<p>第三個主張：每個職位的工作會往兩頭移動。往前，是更靠近需求、更早參與問題的定義。往後，是更靠近架構、品質和可靠性。中間的實作，由人來監督 AI 完成。誰來做、誰做決定、誰負責檢查、上線的風險誰承擔，這些都要重新講清楚。</p>
+<p>熊庭緯從開發者的角度，講每一個階段實際的狀況。</p>
+<table class="rt">
+<thead>
+<tr>
+<th>階段</th>
+<th>AI 做得到的</th>
+<th>卡在哪裡</th>
+</tr>
+</thead>
+<tbody><tr>
+<td data-label="
+
+階段">設計稿轉 code</td>
+<td data-label="AI 做得到的">畫面大致正確</td>
+<td data-label="卡在哪裡">設計師檢查成品時看得很細。AI 會把它覺得不對的細節改掉，例如設計稿上 © 放在公司名後面，它卻移到前面。另外，畫面對了也不代表程式的結構是對的</td>
+</tr>
+<tr>
+<td data-label="
+
+階段">舊系統翻新</td>
+<td data-label="AI 做得到的">把舊的 code 整理成 spec，再照 spec 寫出新的 code</td>
+<td data-label="卡在哪裡">整理出來的 spec 一定要有人看過，這個責任回到 SA 身上，可是 SA 自己也不一定懂那一段舊 code</td>
+</tr>
+<tr>
+<td data-label="
+
+階段">開發</td>
+<td data-label="AI 做得到的">效率提升最明顯的一段</td>
+<td data-label="卡在哪裡">一個人手上可能同時有五到十個案子，還要顧好幾個 agent，注意力一直在切換，被打斷的次數也變多</td>
+</tr>
+<tr>
+<td data-label="
+
+階段">維運</td>
+<td data-label="AI 做得到的">透過 MCP 接上 log 和監控來分析告警。講者說維運人員檢查過，結果可能都是對的</td>
+<td data-label="卡在哪裡">不敢讓它直接操作正式環境，還是由人看過再執行。找到的原因如果是程式的問題，又要回到開發流程</td>
+</tr>
+</tbody></table>
+<p>熊庭緯的結論是，最容易卡住的地方，是人和人之間、不同職能之間的交接。</p>
+<p>他自己一個人從頭做到尾的 POC 很快，因為中間不需要給別人檢查。職能分得很細的時候，每一段都要有人看，出了事還會互相推責任。他說參與的人越多，開發就越慢，原話是「人就是最大的絆腳石」。</p>
+<p>最後的建議是：適合的專案，改用人數更少、成員來自不同專業的團隊來做。省下來的時間，拿去整理技術架構和公司內部的知識。</p>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>這場最有用的是一個問題：寫程式變快以後，時間都花到哪裡去了？可以拿最近做的幾個功能實際算一次。從需求確認到上線，寫 code、等 review、等 CI、等 QA、來回修改，各花了多久。有了數字，才知道該把力氣花在哪一段。</p>
+<p>對 infra 來說，要留意的是：檢查和測試的處理量，會不會變成下一個卡住的地方。MR 變多以後，CI 要排隊多久、runner 忙不忙得過來、每天的 smoke test 和 QA 回歸測試做不做得完。國泰的經驗是，前面變快了，後面的人力和工具沒有增加，總時間就不會變。</p>
+<p>知識債要寫成 agent 讀得到的東西。遊戲專案的知識債很具體：這個數值為什麼這樣算、這個流程為什麼要多繞一步、這個 build 設定為什麼不能改。這些事如果只有資深的同事知道，AI 就會一直回頭問，或者自己亂猜。</p>
+<p>還知識債，不需要另外開一個專案。湯姆羊的想法是，每做一個需求，至少把這次碰到的技術債和知識債整理一下。這次遇到的規則和它的原因，做完就補進文件或 rules。</p>
+<p>© 的例子值得記住。AI 會把它覺得不對的地方順手改掉，但那個「不對」常常是刻意這樣設計的。</p>
+<p>美術和企劃的規格裡，如果有故意不照慣例的決定，要寫明是故意的。Review AI 做的東西時，要特別看它有沒有動到沒叫它動的地方。</p>
+<p>同時顧很多個 agent，切換的代價是真的。同時開很多個 session，做出來的東西看起來變多，但每次切回去，都要重新想起剛才交代了什麼。</p>
+<p>07 場「集中在一個地方批准」和 06 場「有證據才算完成」的做法，都能減輕這個負擔。同時開幾個要有上限，不是越多越好。</p>
+<p>維運那一段的分工是 AI 負責分析、人負責決定。哪些可以放手讓 AI 做，要看那個動作做了以後能不能復原。重跑 job、重啟測試機可以放手。會動到正式環境和玩家資料的就不行。</p>
+<p>衡量 AI 帶來多少成效時，「寫了幾行 code」「關了幾張單」這類數字很容易被衝高。比較能反映實際情況的，是交付要花多久、來回修改幾次。</p>
+<p>有幾個地方要小心解讀。</p>
+<p>「人是最大的絆腳石」這句話不能只看字面。一個人從頭做到尾會很快，是因為沒有別人檢查。POC 可以這樣做，要上線的產品不行。</p>
+<p>交接會慢，常常是因為到了交接的時候，才第一次有人檢查。比較合理的方向，是用自動化和附證據讓檢查變得省事，而不是把負責檢查的人拿掉。</p>
+<p>講者說他們公司有二、三十年累積下來的包袱，職能也分得很細。遊戲專案的團隊比較小、改版比較快，交接本來就比較不費事。不過美術、企劃、程式之間的交接一樣存在。哪些結論可以搬過來用，要看自己的流程卡在哪裡。</p>
+<p>「省下來的時間拿去還債」，在有排程壓力的時候很難做到。真的要做，就要把這段時間明白寫進排程，不能指望每個人自動自發。這是管理上的決定，不是工程師自己能解決的。</p>
+<p>在公司內部引用這場的時候，不要帶 26% 和 14% 這兩個數字。講者沒有說出處，而且這兩個數字來自情境不同的兩份研究，不能直接拿來比較。</p>
+</section><div class="pager"><a href="09.html">← 09 CodeMender</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>

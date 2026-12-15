@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="color-scheme" content="only light">
+<title>02 Mani：把 agent 當第一天的實習生｜DevFest Taipei 2026</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip" href="#main">跳到內容</a><div class="wrap"><nav class="side" aria-label="報告選單"><details open><summary>DevFest Taipei 2026</summary><a href="index.html"><span>簡單版</span></a><p>各場重點與借鏡</p><a href="00.html"><span class="n">00</span><span>開場與致詞</span></a><a href="01.html"><span class="n">01</span><span>Harry Lin</span></a><a href="02.html" aria-current="page"><span class="n">02</span><span>Mani</span></a><a href="03.html"><span class="n">03</span><span>Eric ShangKuan</span></a><a href="04.html"><span class="n">04</span><span>論壇</span></a><a href="05.html"><span class="n">05</span><span>AI Audio</span></a><a href="06.html"><span class="n">06</span><span>可驗證的 AI 工作流</span></a><a href="07.html"><span class="n">07</span><span>Agent 指揮中心</span></a><a href="08.html"><span class="n">08</span><span>Android 加密</span></a><a href="09.html"><span class="n">09</span><span>CodeMender</span></a><a href="10.html"><span class="n">10</span><span>AI coding 與組織改造</span></a></details></nav>
+<main id="main"><article><h1>02 Mani：把 agent 當第一天的實習生</h1><div class="tabs"><a href="02.html" aria-current="page">重點與借鏡</a><a href="02-transcript.html">逐字稿</a></div><dl class="head"><div><dt>講者</dt><dd>Manikantan Krishnamurthy（Google 亞太區開發者生態系負責人）｜英文｜15:42</dd></div><div><dt>適合誰讀</dt><dd>全員、主管、資安。這場講的是原則，沒有技術細節。主管和資安可以直接拿來當檢查表。</dd></div><div><dt>深入程度</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b></b><b></b></i>入門</span></dd></div><div><dt>閱讀價值</dt><dd><span class="lv"><i aria-hidden="true"><b class="on"></b><b class="on"></b><b></b></i>中</span>權限、操作紀錄、緊急停止的開關都和 infra 直接有關，不過都只講到原則。</dd></div></dl><h2>講者講了什麼</h2>
+<p>用 AI 輔助開發，已經走到第三個階段。三年前是問 AI「這個要怎麼做」。一年半到兩年前，是旁邊有個助手幫忙寫一小段 code。現在是直接告訴 AI 想要的結果，讓它去完成。開發者花心力的地方，也跟著往上移到寫 spec 和檢查架構。</p>
+<p>資安方面，他建議把 agent 當成第一天報到的實習生來對待：</p>
+<ul>
+<li>不給最高權限（root）。</li>
+<li>能碰的資料按類別分開。他舉的例子是，能看使用者資料（user records）的，也許就不該看帳務資料（billing records）。</li>
+<li>放在隔離的環境（sandbox）裡執行。</li>
+</ul>
+<p>Mani 的理由是，現在要用一段 prompt 騙 AI 去亂用工具，比以前容易得多。</p>
+<p>成本和管理方面，他提了三件事：</p>
+<ul>
+<li>算成本的時候，不要只看 token 花了多少，要看做成一件事花多少（cost per outcome）。他用客服舉例：先算真人客服服務一位客戶的成本，再看 agent 能接幾通電話。</li>
+<li>agent 做的每個決定都要留下紀錄（audit log）。</li>
+<li>要有緊急停止的開關（kill switch）。出事的時候，人可以馬上把 agent 停掉，自己接手。</li>
+</ul>
+<p>最後他談團隊要怎麼做出差異。Mani 問了一個問題：如果大家都用 AI，寫出來的 code 品質和速度都一樣，那團隊的優勢在哪裡？他接著提的方向是團隊共用的 agent（team agents）和團隊自己累積的知識。他也強調，出事的時候要負責的還是人。</p>
+<section class="take"><h2><span>可以借鏡的</span></h2><p>「第一天的實習生」這個比喻，可以變成一張清單來檢查。AI coding 工具、AI review、在 CI 上執行的 agent，各自拿到哪些 token？能不能直接改主線？碰不碰得到簽章用的金鑰和 secrets？全部列出來以後，先把權限縮到剛好夠用。</p>
+<p>緊急停止的開關和操作紀錄，對應的是兩個問題。第一，某個 bot 或 token 出狀況的時候，能不能一個動作就把它停用。第二，事後查不查得到它讀了什麼、改了什麼。在 CI 的 runner 上執行 agent 以前，這兩個問題要先有答案。</p>
+<p>「做成一件事花多少」這個算法可以用在 AI review。比起每個月用了多少 token，更有意義的是：每抓到一個真正的問題要花多少錢，還有 AI 提的意見有多少比例被採納。Mani 的例子是客服，開發和 review 要怎麼算，得自己定。</p>
+<p>團隊自己累積的知識這一點，和 10 場講的知識債是同一件事。引擎的慣例、CI 的規範、QA 自動化的寫法，整理成 agent 讀得到的文件或 skill 以後，各專案的 AI 工具才會有同一份背景資訊。</p>
+<p>權限縮得越緊，agent 就越難自己把事情做完，這兩件事會互相拉扯。Mani 只講了原則，沒有講權限縮到多緊 agent 會做不了事。實際上只能一項一項試。06 場分階段放寬權限的做法，比較接近可以照著執行的方式。</p>
+</section><div class="pager"><a href="01.html">← 01 Harry Lin</a><a class="next" href="03.html">03 Eric ShangKuan →</a></div></article></main></div>
+<script>if(matchMedia('(max-width:860px)').matches)document.querySelector('nav.side details').open=false</script></body></html>
